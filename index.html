@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deliver Launcher</title>
+  <meta name="description" content="Deliver Launcher - mod manager and launcher for Deliver games. Download Stable or Beta builds." />
+  <link rel="icon" href="assets/icons/icon.ico" />
+  <style>
+    :root{--bg:#0f1117;--panel:#151922;--panel2:#1a1f2a;--text:#eceef2;--muted:#9aa1ad;--line:#2a3140;--accent:#ff7a45;--accent2:#ff9a5c;}
+    *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Inter,Arial,sans-serif;background:radial-gradient(1200px 500px at 20% -10%,#2a1a16 0%,transparent 60%),var(--bg);color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:28px;border:1px solid var(--line);background:linear-gradient(180deg,#171c26,#131720);border-radius:20px}
+    .badge{display:inline-block;padding:6px 10px;border:1px solid #3a2a24;background:#2a1c18;color:#ffb08f;border-radius:999px;font-size:12px;margin-bottom:14px}
+    h1{margin:0 0 10px;font-size:44px;line-height:1.05}
+    p.lead{margin:0;color:var(--muted);font-size:17px;line-height:1.6;max-width:680px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;border:1px solid var(--line);background:#1b212c;font-weight:600}
+    .btn.primary{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#111;border-color:#ff8a5c}
+    .btn:hover{transform:translateY(-1px)}
+    .meta{margin-top:14px;color:#8f97a3;font-size:13px}
+    .hero-art{background:#11151d;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;min-height:260px}
+    .hero-art img{max-width:100%;max-height:280px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+    .section{margin-top:28px}
+    .section h2{margin:0 0 14px;font-size:24px}
+    .shots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+    .shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+    .shot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:#0e1117}
+    .shot span{display:block;margin-top:8px;color:#cfd5de;font-size:12px;text-align:center}
+    .downloads{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .dl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+    .dl .tag{font-size:12px;color:#9aa1ad;margin-bottom:6px}
+    .dl h3{margin:0 0 8px;font-size:22px}
+    .dl ul{margin:10px 0 16px 18px;color:var(--muted);line-height:1.7;padding:0}
+    .footer{margin-top:28px;color:#7f8691;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid,.downloads{grid-template-columns:1fr}.shots{grid-template-columns:repeat(3,1fr)} h1{font-size:36px}}
+    @media (max-width:560px){.shots{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badge">Deliver Launcher</div>
+        <h1>Launch. Mod. Play.</h1>
+        <p class="lead">A desktop launcher and mod manager for Deliver games. Install mods from Thunderstore, manage modpacks, check leaderboards, and use beta/tournament features when you opt in.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Lianogamer/deliver-launcher-public/releases/latest">Download Stable</a>
+          <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.5.0-beta.1-tournaments">Download Beta (Tournaments)</a>
+          <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases">All releases</a>
+        </div>
+        <div class="meta">Windows • Stable V0.4.5x • Beta V0.5x (Tournaments) • Installer lets you choose Stable or Beta</div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/luckyfigure.png" alt="Deliver Launcher artwork" />
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card"><h3>Mod Manager</h3><p>Browse Thunderstore, install mods, toggle/enable setups, and keep your game installs organized.</p></div>
+      <div class="card"><h3>Modpacks & Backups</h3><p>Create local modpacks, switch setups quickly, and use backups before risky changes.</p></div>
+      <div class="card"><h3>Social & Betas</h3><p>Leaderboard/social features for supported games, plus opt-in beta channels and special tournament tests.</p></div>
+    </section>
+
+    <section class="section">
+      <h2>Downloads</h2>
+      <div class="downloads">
+        <div class="dl">
+          <div class="tag">Recommended</div>
+          <h3>Stable V0.4.5x</h3>
+          <ul>
+            <li>No Tournaments tab</li>
+            <li>Launcher, mods, modpacks, backups</li>
+            <li>Leaderboards / social features</li>
+          </ul>
+          <a class="btn primary" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.4.5">Download Stable</a>
+        </div>
+        <div class="dl">
+          <div class="tag">Special Beta</div>
+          <h3>Beta V0.5x - Tournaments</h3>
+          <ul>
+            <li>Includes Tournaments tab</li>
+            <li>Discord/Steam login flow for tournaments</li>
+            <li>Event creation/join settings (modpack, weapon/map rules, check-in window)</li>
+          </ul>
+          <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.5.0-beta.1-tournaments">Download Beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Supported games</h2>
+      <div class="shots">
+        <div class="shot"><img src="assets/covers/lucky-shot.jpg" alt="Lucky Shot cover"><span>Lucky Shot</span></div>
+        <div class="shot"><img src="assets/covers/lucky-shot-vr.jpg" alt="Lucky Shot VR cover"><span>Lucky Shot VR</span></div>
+        <div class="shot"><img src="assets/covers/dodgy-deliveries.jpg" alt="Dodgy Deliveries cover"><span>Dodgy Deliveries</span></div>
+        <div class="shot"><img src="assets/covers/the-5th-door.jpg" alt="The 5th Door cover"><span>The 5th Door</span></div>
+        <div class="shot"><img src="assets/covers/ripstack.jpg" alt="RIPSTACK cover"><span>RIPSTACK</span></div>
+        <div class="shot"><img src="assets/covers/web-scaping.jpg" alt="Web Scaping cover"><span>Web Scaping</span></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>© Deliver Launcher</div>
+      <div><a href="https://github.com/Lianogamer/deliver-launcher-public/releases">GitHub Releases</a></div>
+    </div>
+  </div>
+</body>
+</html>
