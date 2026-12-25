@@ -3,112 +3,251 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Deliver Launcher</title>
-  <meta name="description" content="Deliver Launcher - mod manager and launcher for Deliver games. Download Stable or Beta builds." />
+  <title>Deliver Launcher — Download</title>
+  <meta name="description" content="Deliver Launcher for Deliver games. Manage mods, modpacks, backups, leaderboards and tournaments. Download Stable or Beta." />
   <link rel="icon" href="assets/icons/icon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#0f1117;--panel:#151922;--panel2:#1a1f2a;--text:#eceef2;--muted:#9aa1ad;--line:#2a3140;--accent:#ff7a45;--accent2:#ff9a5c;}
-    *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Inter,Arial,sans-serif;background:radial-gradient(1200px 500px at 20% -10%,#2a1a16 0%,transparent 60%),var(--bg);color:var(--text);}
+    :root{
+      --bg:#0c0e14; --bg2:#121622; --panel:#151a24; --panel2:#191f2b; --line:#273041;
+      --text:#f2f4f8; --muted:#9aa3b2; --accent:#ff7a45; --accent2:#ffb06a; --green:#4ecb71; --blue:#7db7ff;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:
+      radial-gradient(900px 420px at 15% -5%, rgba(255,122,69,.22), transparent 60%),
+      radial-gradient(700px 300px at 85% 10%, rgba(125,183,255,.10), transparent 60%),
+      linear-gradient(180deg,#0b0d13 0%, #0f1219 100%);}
     a{color:inherit;text-decoration:none}
-    .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
-    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:28px;border:1px solid var(--line);background:linear-gradient(180deg,#171c26,#131720);border-radius:20px}
-    .badge{display:inline-block;padding:6px 10px;border:1px solid #3a2a24;background:#2a1c18;color:#ffb08f;border-radius:999px;font-size:12px;margin-bottom:14px}
-    h1{margin:0 0 10px;font-size:44px;line-height:1.05}
-    p.lead{margin:0;color:var(--muted);font-size:17px;line-height:1.6;max-width:680px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;border:1px solid var(--line);background:#1b212c;font-weight:600}
-    .btn.primary{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#111;border-color:#ff8a5c}
-    .btn:hover{transform:translateY(-1px)}
-    .meta{margin-top:14px;color:#8f97a3;font-size:13px}
-    .hero-art{background:#11151d;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;min-height:260px}
-    .hero-art img{max-width:100%;max-height:280px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-    .card h3{margin:0 0 8px;font-size:18px}
-    .card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
-    .section{margin-top:28px}
-    .section h2{margin:0 0 14px;font-size:24px}
-    .shots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-    .shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
-    .shot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:#0e1117}
-    .shot span{display:block;margin-top:8px;color:#cfd5de;font-size:12px;text-align:center}
-    .downloads{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .dl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-    .dl .tag{font-size:12px;color:#9aa1ad;margin-bottom:6px}
-    .dl h3{margin:0 0 8px;font-size:22px}
-    .dl ul{margin:10px 0 16px 18px;color:var(--muted);line-height:1.7;padding:0}
-    .footer{margin-top:28px;color:#7f8691;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid,.downloads{grid-template-columns:1fr}.shots{grid-template-columns:repeat(3,1fr)} h1{font-size:36px}}
-    @media (max-width:560px){.shots{grid-template-columns:repeat(2,1fr)}}
+    img{display:block;max-width:100%}
+    .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 72px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 26px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+    .brand img{width:34px;height:34px;border-radius:10px}
+    .navlinks{display:flex;gap:18px;color:#c8cfda;font-size:14px}
+    .navlinks a:hover{color:#fff}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch}
+    .hero-copy,.hero-art{border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:var(--shadow)}
+    .hero-copy{padding:38px;position:relative;overflow:hidden}
+    .hero-copy:before{content:"";position:absolute;inset:auto -80px -80px auto;width:220px;height:220px;background:radial-gradient(circle,rgba(255,122,69,.28),transparent 70%);pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#241815;border:1px solid #4a2e25;color:#ffbf9f;font-size:12px;font-weight:600;margin-bottom:18px}
+    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,122,69,.12)}
+    h1{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-size:56px;line-height:.98;letter-spacing:-.04em;max-width:760px}
+    .lead{margin:18px 0 0;color:var(--muted);font-size:18px;line-height:1.75;max-width:700px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:14px;border:1px solid var(--line);background:#1a202b;color:#f3f5f8;font-weight:600;transition:.18s ease;min-width:170px}
+    .btn:hover{transform:translateY(-2px);border-color:#44516a}
+    .btn.primary{background:linear-gradient(180deg,#ff9a5c,#ff7a45);color:#16110f;border-color:#ff9a63;box-shadow:0 10px 30px rgba(255,122,69,.22)}
+    .btn.ghost{background:transparent}
+    .submeta{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:20px;color:#98a2b2;font-size:13px}
+    .submeta span{display:flex;align-items:center;gap:8px}
+    .submeta i{width:6px;height:6px;border-radius:50%;background:#5f6b80;display:inline-block}
+    .hero-art{padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:
+      radial-gradient(500px 220px at 50% 0%, rgba(255,122,69,.16), transparent 65%),
+      linear-gradient(180deg,#171c27,#121722);}
+    .art-frame{flex:1;display:flex;align-items:center;justify-content:center;min-height:320px;border-radius:18px;background:linear-gradient(180deg,#10141d,#0d1018);border:1px solid #232a38;overflow:hidden;padding:18px}
+    .art-frame img{max-height:340px;object-fit:contain;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+    .art-caption{margin-top:14px;color:#a6afbc;font-size:13px;line-height:1.6}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+    .stat{padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(21,26,36,.72)}
+    .stat strong{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;margin-bottom:4px}
+    .stat span{color:var(--muted);font-size:13px;line-height:1.5}
+    .section{margin-top:34px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+    .section h2{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-size:34px;letter-spacing:-.03em}
+    .section p.sec{margin:0;color:var(--muted);line-height:1.7;max-width:720px}
+    .release-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .release{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#171c26,#131822);padding:24px;box-shadow:var(--shadow)}
+    .release.beta{background:linear-gradient(180deg,#1a1b27,#131722);border-color:#3a3142}
+    .pill{display:inline-flex;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
+    .pill.stable{background:#16261b;color:#8ee0a5;border:1px solid #294a34}
+    .pill.beta{background:#2a1e1a;color:#ffbf9e;border:1px solid #5a3528}
+    .release h3{margin:0;font-size:30px;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.03em}
+    .release .ver{color:#c9d1dd;margin-top:6px;font-size:14px}
+    .release ul{margin:16px 0 20px 18px;padding:0;color:var(--muted);line-height:1.8}
+    .release .actions{margin-top:0}
+    .release .btn{min-width:150px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:22px;border-radius:18px;border:1px solid var(--line);background:rgba(21,26,36,.72)}
+    .icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#1f2633;border:1px solid #313b4d;color:#ffb089;font-weight:700;margin-bottom:14px}
+    .feature h3{margin:0 0 8px;font-size:19px}
+    .feature p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+    .games{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .game{border:1px solid var(--line);background:#141922;border-radius:16px;overflow:hidden;transition:.18s ease}
+    .game:hover{transform:translateY(-3px);border-color:#43506a}
+    .game img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0f131b}
+    .game span{display:block;padding:10px 10px 12px;font-size:13px;color:#d8dde6;text-align:center}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(21,26,36,.72)}
+    .num{width:30px;height:30px;border-radius:9px;background:#2a1d19;color:#ffb08e;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;border:1px solid #4a2f28}
+    .step h3{margin:0 0 8px;font-size:18px}
+    .step p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    details{border:1px solid var(--line);border-radius:16px;background:rgba(21,26,36,.72);padding:16px 18px}
+    summary{cursor:pointer;font-weight:600;color:#eef1f6}
+    details p{margin:10px 0 0;color:var(--muted);line-height:1.7;font-size:14px}
+    .footer{margin-top:36px;padding-top:20px;border-top:1px solid #232a38;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8791a1;font-size:13px}
+    .footer a{color:#c7cfdb}
+    @media (max-width:980px){.hero,.release-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.features,.steps{grid-template-columns:1fr}.games{grid-template-columns:repeat(3,1fr)}.faq{grid-template-columns:1fr}h1{font-size:46px}}
+    @media (max-width:600px){.wrap{padding:16px 14px 48px}.hero-copy{padding:24px}h1{font-size:40px}.games{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.btn{width:100%}}
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><img src="assets/icons/icon.ico" alt="Deliver Launcher icon">Deliver Launcher</div>
+      <div class="navlinks">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#games">Games</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+
     <section class="hero">
-      <div>
-        <div class="badge">Deliver Launcher</div>
-        <h1>Launch. Mod. Play.</h1>
-        <p class="lead">A desktop launcher and mod manager for Deliver games. Install mods from Thunderstore, manage modpacks, check leaderboards, and use beta/tournament features when you opt in.</p>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span>Windows launcher for Deliver games</div>
+        <h1>One launcher for mods, modpacks, and play.</h1>
+        <p class="lead">Deliver Launcher makes it easy to launch supported Deliver games, install Thunderstore mods, manage modpacks and backups, and follow leaderboards. Pick Stable for the cleanest experience, or join the Beta for Tournaments testing.</p>
         <div class="actions">
           <a class="btn primary" href="https://github.com/Lianogamer/deliver-launcher-public/releases/latest">Download Stable</a>
-          <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.5.0-beta.1-tournaments">Download Beta (Tournaments)</a>
-          <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases">All releases</a>
+          <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.5.0-beta.1-tournaments">Get Beta V0.5x</a>
+          <a class="btn ghost" href="https://github.com/Lianogamer/deliver-launcher-public/releases">All releases</a>
         </div>
-        <div class="meta">Windows • Stable V0.4.5x • Beta V0.5x (Tournaments) • Installer lets you choose Stable or Beta</div>
+        <div class="submeta">
+          <span><i></i>Installer with Stable/Beta channel choice</span>
+          <span><i></i>Thunderstore mod browser</span>
+          <span><i></i>Modpacks + backups</span>
+        </div>
       </div>
       <div class="hero-art">
-        <img src="assets/luckyfigure.png" alt="Deliver Launcher artwork" />
+        <div class="art-frame">
+          <img src="assets/luckyfigure.png" alt="Lucky Shot artwork" />
+        </div>
+        <div class="art-caption">Built for the Deliver games ecosystem — with a focus on quick launching, clean mod management, and community features.</div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card"><h3>Mod Manager</h3><p>Browse Thunderstore, install mods, toggle/enable setups, and keep your game installs organized.</p></div>
-      <div class="card"><h3>Modpacks & Backups</h3><p>Create local modpacks, switch setups quickly, and use backups before risky changes.</p></div>
-      <div class="card"><h3>Social & Betas</h3><p>Leaderboard/social features for supported games, plus opt-in beta channels and special tournament tests.</p></div>
+    <section class="stats" aria-label="Highlights">
+      <div class="stat"><strong>2 channels</strong><span>Stable for everyday use, Beta for new tournament features.</span></div>
+      <div class="stat"><strong>Modpacks</strong><span>Save setups, switch fast, and keep custom configs organized.</span></div>
+      <div class="stat"><strong>Backups</strong><span>Make safety copies before applying bigger mod changes.</span></div>
+      <div class="stat"><strong>Social</strong><span>Leaderboards and tournament flows for supported games.</span></div>
+    </section>
+
+    <section class="section" id="downloads">
+      <div class="section-head">
+        <div>
+          <h2>Choose your release</h2>
+          <p class="sec">The installer lets you pick Stable or Beta during setup. You can also download a ZIP build directly.</p>
+        </div>
+      </div>
+      <div class="release-grid">
+        <article class="release">
+          <div class="pill stable">RECOMMENDED</div>
+          <h3>Stable</h3>
+          <div class="ver">Stable V0.4.5x</div>
+          <ul>
+            <li>No Tournaments tab (clean stable experience)</li>
+            <li>Game launcher + mod management</li>
+            <li>Thunderstore browse/install, modpacks, backups</li>
+            <li>Leaderboards / social views for supported games</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Lianogamer/deliver-launcher-public/releases/download/v0.4.5/DeliverLauncher-Setup.exe">Download Installer</a>
+            <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.4.5">Release page</a>
+          </div>
+        </article>
+
+        <article class="release beta">
+          <div class="pill beta">SPECIAL BETA</div>
+          <h3>Beta</h3>
+          <div class="ver">Beta V0.5x — Tournaments</div>
+          <ul>
+            <li>Includes the Tournaments tab and event tools</li>
+            <li>Discord / Steam login flow for tournament access</li>
+            <li>Tournament options: modpack rule, weapon/map pick modes, check-in window, more</li>
+            <li>No normal beta channel currently available</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Lianogamer/deliver-launcher-public/releases/download/v0.5.0-beta.1-tournaments/DeliverLauncher-Setup.exe">Download Installer</a>
+            <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.5.0-beta.1-tournaments">Release page</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <div>
+          <h2>Built for actual use</h2>
+          <p class="sec">The launcher focuses on the stuff you do all the time: launching, modding, switching setups, and checking what’s going on.</p>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="icon">↗</div><h3>Fast launching</h3><p>Detect or set game paths, launch directly, and keep per-game settings in one place.</p></div>
+        <div class="feature"><div class="icon">⬇</div><h3>Thunderstore mods</h3><p>Browse and install mods from Thunderstore with a workflow made for quick setup.</p></div>
+        <div class="feature"><div class="icon">☰</div><h3>Modpacks</h3><p>Create, apply, import/export and manage local modpacks for different play styles.</p></div>
+        <div class="feature"><div class="icon">⟲</div><h3>Backups</h3><p>Back up before applying changes so experiments don’t become a headache.</p></div>
+        <div class="feature"><div class="icon">★</div><h3>Leaderboards</h3><p>View social/leaderboard data for supported games, including daily seed views.</p></div>
+        <div class="feature"><div class="icon">⚑</div><h3>Tournaments (Beta)</h3><p>Test tournament creation and participation flows in the dedicated beta build.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-head">
+        <div>
+          <h2>Supported games</h2>
+          <p class="sec">Covers Deliver titles with game-specific support where available.</p>
+        </div>
+      </div>
+      <div class="games">
+        <a class="game" href="https://store.steampowered.com/app/4092940/" target="_blank" rel="noreferrer"><img src="assets/covers/lucky-shot.jpg" alt="Lucky Shot"><span>Lucky Shot</span></a>
+        <a class="game" href="https://store.steampowered.com/app/5238060/" target="_blank" rel="noreferrer"><img src="assets/covers/lucky-shot-vr.jpg" alt="Lucky Shot VR"><span>Lucky Shot VR</span></a>
+        <a class="game" href="https://store.steampowered.com/app/2231300/" target="_blank" rel="noreferrer"><img src="assets/covers/dodgy-deliveries.jpg" alt="Dodgy Deliveries"><span>Dodgy Deliveries</span></a>
+        <a class="game" href="https://store.steampowered.com/app/3623590/" target="_blank" rel="noreferrer"><img src="assets/covers/the-5th-door.jpg" alt="The 5th Door"><span>The 5th Door</span></a>
+        <a class="game" href="https://store.steampowered.com/app/5417140/" target="_blank" rel="noreferrer"><img src="assets/covers/ripstack.jpg" alt="RIPSTACK"><span>RIPSTACK</span></a>
+        <a class="game" href="https://store.steampowered.com/app/5432190/" target="_blank" rel="noreferrer"><img src="assets/covers/web-scaping.jpg" alt="Web Scaping"><span>Web Scaping</span></a>
+      </div>
     </section>
 
     <section class="section">
-      <h2>Downloads</h2>
-      <div class="downloads">
-        <div class="dl">
-          <div class="tag">Recommended</div>
-          <h3>Stable V0.4.5x</h3>
-          <ul>
-            <li>No Tournaments tab</li>
-            <li>Launcher, mods, modpacks, backups</li>
-            <li>Leaderboards / social features</li>
-          </ul>
-          <a class="btn primary" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.4.5">Download Stable</a>
+      <div class="section-head">
+        <div>
+          <h2>Install in a minute</h2>
+          <p class="sec">Simple setup, no weird steps.</p>
         </div>
-        <div class="dl">
-          <div class="tag">Special Beta</div>
-          <h3>Beta V0.5x - Tournaments</h3>
-          <ul>
-            <li>Includes Tournaments tab</li>
-            <li>Discord/Steam login flow for tournaments</li>
-            <li>Event creation/join settings (modpack, weapon/map rules, check-in window)</li>
-          </ul>
-          <a class="btn" href="https://github.com/Lianogamer/deliver-launcher-public/releases/tag/v0.5.0-beta.1-tournaments">Download Beta</a>
-        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Download</h3><p>Grab the installer from the Stable or Beta release. The installer lets you choose your channel.</p></div>
+        <div class="step"><div class="num">2</div><h3>Pick your channel</h3><p>Choose <strong>Stable</strong> for normal use, or <strong>Beta</strong> if you want to test Tournaments.</p></div>
+        <div class="step"><div class="num">3</div><h3>Launch & mod</h3><p>Set your game path (or auto-detect), install mods/modpacks, and start playing.</p></div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Supported games</h2>
-      <div class="shots">
-        <div class="shot"><img src="assets/covers/lucky-shot.jpg" alt="Lucky Shot cover"><span>Lucky Shot</span></div>
-        <div class="shot"><img src="assets/covers/lucky-shot-vr.jpg" alt="Lucky Shot VR cover"><span>Lucky Shot VR</span></div>
-        <div class="shot"><img src="assets/covers/dodgy-deliveries.jpg" alt="Dodgy Deliveries cover"><span>Dodgy Deliveries</span></div>
-        <div class="shot"><img src="assets/covers/the-5th-door.jpg" alt="The 5th Door cover"><span>The 5th Door</span></div>
-        <div class="shot"><img src="assets/covers/ripstack.jpg" alt="RIPSTACK cover"><span>RIPSTACK</span></div>
-        <div class="shot"><img src="assets/covers/web-scaping.jpg" alt="Web Scaping cover"><span>Web Scaping</span></div>
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div>
+          <h2>FAQ</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details><summary>What’s the difference between Stable and Beta?</summary><p>Stable (V0.4.5x) is the regular build without the Tournaments tab. Beta (V0.5x) includes Tournaments and related login/event features for testing.</p></details>
+        <details><summary>Does the installer support both channels?</summary><p>Yes. The setup installer includes a channel selection step (Stable or Beta).</p></details>
+        <details><summary>Where are releases hosted?</summary><p>All public downloads are hosted on GitHub Releases in this repository.</p></details>
+        <details><summary>Is there a normal beta right now?</summary><p>Right now the available beta is the special Tournaments beta (Beta V0.5x). The normal beta channel is not currently open.</p></details>
       </div>
     </section>
 
-    <div class="footer">
-      <div>© Deliver Launcher</div>
-      <div><a href="https://github.com/Lianogamer/deliver-launcher-public/releases">GitHub Releases</a></div>
-    </div>
+    <footer class="footer">
+      <div>© Deliver Launcher • Public downloads & website</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="https://github.com/Lianogamer/deliver-launcher-public">GitHub</a>
+        <a href="https://github.com/Lianogamer/deliver-launcher-public/releases">Releases</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
