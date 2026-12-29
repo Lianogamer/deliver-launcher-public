@@ -44,7 +44,8 @@
 
 - **Stable (recommended):** [Download Installer](https://github.com/Lianogamer/deliver-launcher-public/releases/latest/download/DeliverLauncher-Setup.exe)
 - **All releases:** [GitHub Releases](https://github.com/Lianogamer/deliver-launcher-public/releases)
-- **Beta:** available through the launcher when eligible (special/invite-based betas).
+- **Beta (prerelease):** [GitHub Releases](https://github.com/Lianogamer/deliver-launcher-public/releases) (public beta builds)
+- **Special Beta:** distributed via the launcher/Supabase (invite/limited access).
 
 ## Notes
 
